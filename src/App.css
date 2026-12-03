@@ -1,0 +1,192 @@
+body {
+  background-color: #f3f4f6;
+  font-family: Arial, sans-serif;
+  color: #111;
+  margin: 0;
+}
+
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Barre de recherche : grande cible (Fitts) */
+.search {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 500px;
+  height: 52px;
+  margin: 0 auto 20px auto;
+  padding: 0 20px;
+  border: 2px solid black;
+  border-radius: 26px;
+  font-size: 16px;
+  background: white;
+  outline: none;
+}
+
+.search:focus {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Filtres : 3 choix seulement (Hick), boutons larges (Fitts) */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.filter {
+  min-height: 44px;
+  min-width: 110px;
+  padding: 0 20px;
+  border: 2px solid black;
+  border-radius: 22px;
+  background: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.filter:hover {
+  background: #e5e7eb;
+}
+
+.filter.active {
+  background: black;
+  color: white;
+}
+
+.count {
+  text-align: center;
+  color: #666;
+  margin: 20px 0 30px 0;
+}
+
+/* Grille : grand espace entre cartes, petit espace dans les cartes (proximité) */
+.equipments {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.equipment-card {
+  background: white;
+  border: 2px solid black;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.equipment-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: black;
+  color: white;
+  font-weight: bold;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  color: white;
+}
+
+.badge.online { background: #22c55e; }
+.badge.offline { background: #ef4444; }
+
+.equipment-details {
+  padding: 14px;
+}
+
+.equipment-details p {
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.label {
+  color: #666;
+}
+
+.usage-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.usage-bar {
+  flex: 1;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.usage-value {
+  min-width: 36px;
+  text-align: right;
+  font-weight: bold;
+}
+
+.usage-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.usage-fill.low { background: #22c55e; }
+.usage-fill.medium { background: #f59e0b; }
+.usage-fill.high { background: #ef4444; }
+
+.empty {
+  text-align: center;
+  color: #666;
+}
+
+/* ---------- Chargement (grisé pendant 3 secondes) ---------- */
+
+.search.is-loading,
+.filter:disabled {
+  background: #e5e7eb;
+  border-color: #c4c7cc;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.skeleton-card {
+  border-color: #c4c7cc;
+  box-shadow: none;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-header {
+  height: 46px;
+  background: #d1d5db;
+}
+
+.skeleton-body {
+  padding: 14px;
+}
+
+.skeleton-line {
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
